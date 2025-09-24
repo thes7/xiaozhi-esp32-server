@@ -76,7 +76,7 @@ public class DeviceServiceImpl extends BaseServiceImpl<DeviceDao, DeviceEntity> 
     }
 
     @Override
-    public Boolean deviceActivation(String agentId, String activationCode) {
+    public Boolean deviceActivation(String agentId, String activationCode, String phoneNumber) {
         if (StringUtils.isBlank(activationCode)) {
             throw new RenException("激活码不能为空");
         }
@@ -123,6 +123,7 @@ public class DeviceServiceImpl extends BaseServiceImpl<DeviceDao, DeviceEntity> 
         deviceEntity.setUpdater(user.getId());
         deviceEntity.setUpdateDate(currentTime);
         deviceEntity.setLastConnectedAt(currentTime);
+        deviceEntity.setPhoneNumber(phoneNumber);
         deviceDao.insert(deviceEntity);
 
         // 清理redis缓存

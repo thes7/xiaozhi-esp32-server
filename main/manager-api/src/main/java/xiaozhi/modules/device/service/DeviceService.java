@@ -33,7 +33,8 @@ public interface DeviceService extends BaseService<DeviceEntity> {
     /**
      * 设备激活
      */
-    Boolean deviceActivation(String agentId, String activationCode);
+    Boolean deviceActivation(String agentId, String activationCode, String phoneNumber);
+
 
     /**
      * 删除此用户的所有设备
